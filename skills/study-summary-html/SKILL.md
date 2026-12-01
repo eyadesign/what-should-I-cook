@@ -108,9 +108,20 @@ Colour themes alternate automatically per zone; nothing to configure.
 - Print-to-PDF works: pagination CSS keeps boxes and headings together.
 - Must not scroll horizontally at 390px width (the build script checks).
 
+## Word (.docx) version
+
+If the student wants to edit the summary in Word, convert the finished page:
+`python <skill-dir>/scripts/html_to_docx.py summary.html summary.docx`
+(needs python-docx and beautifulsoup4). It rebuilds headings, boxes, tables,
+timelines and quizzes as real Word elements (RTL aware), so everything stays
+editable. Default font is Arial, which has Arabic glyphs in Word; a machine
+without Arabic-capable fonts shows empty squares, so check with `--font` if
+you preview it in LibreOffice.
+
 ## Reference files
 
 - `references/components.md` — copy-paste snippets for every block and a table
   for choosing blocks by content type. Read it before writing the first zone.
 - `assets/style.css` — the stylesheet inlined by the script (RTL + LTR, print).
 - `scripts/build_summary.py` — assembles parts, builds the TOC, validates.
+- `scripts/html_to_docx.py` — editable Word export of a finished summary.
